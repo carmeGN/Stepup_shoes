@@ -1,0 +1,247 @@
+/* ═══════════════════════════════════════════════════════
+   STEPUP SHOES — Global Stylesheet
+   Palette: Deep noir + Electric amber + Warm cream
+   Font: Bebas Neue (display) + DM Sans (body)
+═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+:root {
+  --bg:        #0e0e0e;
+  --bg2:       #161616;
+  --surface:   #1e1e1e;
+  --border:    #2a2a2a;
+  --accent:    #f5a623;
+  --accent2:   #ffca6e;
+  --text:      #f0ece4;
+  --muted:     #888;
+  --white:     #ffffff;
+  --danger:    #e05252;
+  --radius:    10px;
+  --nav-h:     60px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: .6;
+}
+
+/* ══════════════════════════════
+   HEADER
+══════════════════════════════ */
+header {
+  background: var(--bg);
+  padding: 2em 0 1.2em;
+  text-align: center;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  background: var(--accent);
+}
+
+header h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8em, 6vw, 4.5em);
+  letter-spacing: 8px;
+  color: var(--text);
+  transition: color .3s;
+}
+
+header h1:hover { color: var(--accent); }
+
+header p, .headercolor {
+  font-size: .85em;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ══════════════════════════════
+   NAVBAR
+══════════════════════════════ */
+.navbar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-h);
+}
+
+.navbar-container,
+.navbar ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+  padding: 0 20px;
+  margin: 0;
+}
+
+.navbar li { position: relative; }
+
+.navbar a {
+  color: var(--muted);
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .78em;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color .25s, background .25s;
+}
+
+.navbar a:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* Active link highlight */
+.navbar a.active,
+.navbar a[href*="Store"]:hover {
+  color: var(--accent);
+}
+
+/* Cart icon badge */
+.navbar .cart-icon {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 14px;
+  color: var(--text);
+  font-size: .85em;
+  transition: background .25s, border-color .25s;
+}
+
+.navbar .cart-icon:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+}
+
+/* Accent bar under active page */
+.navbar li.active > a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* ══════════════════════════════
+   SIDE DECORATORS
+══════════════════════════════ */
+.side-decor {
+  position: fixed;
+  top: 0;
+  width: 220px;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+.side-decor.left  { left: 0;  background: linear-gradient(to right, rgba(245,166,35,.07), transparent); }
+.side-decor.right { right: 0; background: linear-gradient(to left,  rgba(245,166,35,.07), transparent); }
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+  padding: 1.4em;
+  font-size: .78em;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: auto;
+}
+
+/* ══════════════════════════════
+   BUTTONS (shared)
+══════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .8em;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all .25s;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #000;
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+
+.btn-dark {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-dark:hover { background: #2a2a2a; }
+
+/* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.anim-fadeup { animation: fadeUp .6s ease both; }

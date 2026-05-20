@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrazione - StepUp Shoes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="Login.css">
+</head>
+<body>
+
+<header>
+  <h1>StepUp Shoes</h1>
+  <p class="headercolor">Crea il tuo account</p>
+</header>
+
+<div class="side-decor left"></div>
+<div class="side-decor right"></div>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <ul class="navbar-menu">
+      <li><a href="Homepage.html">Home</a></li>
+      <li><a href="Store.html">Store</a></li>
+      <li><a href="Contattaci.html">Contattaci</a></li>
+      <li><a href="Login.html">Accedi</a></li>
+      <li><a href="carrello.html" class="cart-icon">🛒</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="login-section">
+  <div class="login-box">
+    <h2>Registrazione</h2>
+
+    <form>
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" placeholder="Inserisci il tuo nome" required>
+
+      <label for="cognome">Cognome</label>
+      <input type="text" id="cognome" placeholder="Inserisci il tuo cognome" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Inserisci la tua email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Crea una password" required>
+
+      <label for="confirm-password">Conferma Password</label>
+      <input type="password" id="confirm-password" placeholder="Ripeti la password" required>
+
+      <button type="submit">Registrati</button>
+    </form>
+
+    <p class="bottom-text">
+      Hai già un account?
+      <a href="Login.html">Accedi</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+    <p>© 2026 STEPUP SHOES</p>
+  </footer>
+  
+<script src="auth.js"></script>
+</body>
+</html>

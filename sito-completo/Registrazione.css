@@ -1,0 +1,111 @@
+@import url('global.css');
+
+html, body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3em 1em;
+  position: relative;
+  z-index: 1;
+}
+
+.login-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 44px 48px;
+  width: 100%;
+  max-width: 480px;
+  animation: fadeUp .6s ease both;
+}
+
+.login-box h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2em;
+  letter-spacing: 4px;
+  text-align: center;
+  color: var(--text);
+  margin-bottom: 28px;
+}
+
+.login-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.login-box label {
+  font-size: .72em;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+  margin-top: 10px;
+}
+
+.login-box input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .95em;
+  padding: 13px 16px;
+  transition: border-color .25s;
+  width: 100%;
+}
+
+.login-box input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.login-box input::placeholder { color: var(--muted); opacity: .6; }
+
+.login-box button {
+  margin-top: 22px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .8em;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background .25s, transform .2s;
+}
+
+.login-box button:hover {
+  background: var(--accent2);
+  transform: translateY(-2px);
+}
+
+.bottom-text {
+  text-align: center;
+  margin-top: 20px;
+  font-size: .82em;
+  color: var(--muted);
+}
+
+.bottom-text a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bottom-text a:hover { text-decoration: underline; }
+
+@media (max-width: 520px) {
+  .login-box { padding: 30px 24px; }
+}

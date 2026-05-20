@@ -1,0 +1,50 @@
+@import url('global.css');
+
+html, body { height: 100%; display: flex; flex-direction: column; }
+
+.container.completato {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp .7s ease both;
+}
+
+.checkmark {
+  font-size: 72px;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 20px;
+  animation: fadeIn .8s ease .2s both;
+}
+
+.success-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2em, 5vw, 3.2em);
+  letter-spacing: 6px;
+  color: var(--text);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.success-message {
+  font-size: 1em;
+  color: var(--muted);
+  line-height: 1.8;
+  text-align: center;
+  max-width: 400px;
+}
+
+.success-message::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  background: var(--accent);
+  margin: 24px auto 0;
+  border-radius: 2px;
+}
